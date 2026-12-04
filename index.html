@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hơi Hơi Tea & Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Pacifico&family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#FFD966;--pd:#F5B700;--bg:#FFF8DC;--card:#FFFFFF;--tx:#5A4A2F;--mut:#9A8860;--r:22px;--ff:'Quicksand',system-ui,sans-serif;--fh:'Pacifico',cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B2518;--card:#3A3220;--tx:#FFF3C9;--mut:#CDBB85}}
+:root[data-theme="dark"]{--bg:#2B2518;--card:#3A3220;--tx:#FFF3C9;--mut:#CDBB85}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ff);font-weight:500;line-height:1.55}
+h1,h2,h3{margin:0}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px dashed var(--p)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:var(--fh);font-size:22px;color:var(--pd)}
+nav a{color:var(--tx);text-decoration:none;margin-left:14px;font-weight:700;font-size:14px}
+.btn{background:var(--p);color:#5A4A2F;border:0;border-radius:99px;padding:10px 20px;font:700 15px var(--ff);cursor:pointer;box-shadow:0 4px 0 var(--pd);transition:.15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pd)}
+.hero{text-align:center;padding:50px 0 36px}
+.hero .big{font-size:84px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.hero h1{font-family:var(--fh);font-size:clamp(34px,8vw,58px);color:var(--pd);margin:6px 0}
+.hero p{max-width:480px;margin:8px auto 20px;color:var(--mut);font-size:17px}
+section{padding:34px 0}
+h2{font-family:var(--fh);font-size:30px;color:var(--pd);text-align:center;margin-bottom:18px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tab{background:var(--card);border:2px solid var(--p);color:var(--tx);border-radius:99px;padding:7px 16px;font:700 14px var(--ff);cursor:pointer}
+.tab.on{background:var(--p);color:#5A4A2F}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;text-align:center;border:2px solid var(--p);position:relative}
+.card .em{font-size:46px}
+.card h3{font-size:17px;margin:6px 0 2px}
+.card .pr{color:var(--pd);font-weight:700;margin-bottom:10px}
+.card .x{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--mut);cursor:pointer;display:none}
+body.edit .x{display:block}
+.about{background:var(--card);border-radius:var(--r);padding:24px;text-align:center;border:2px dashed var(--p)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;text-align:center}
+.info div{background:var(--card);border-radius:var(--r);padding:16px;border:2px solid var(--p)}
+footer{text-align:center;color:var(--mut);padding:26px 0 90px;font-size:14px}
+#cartBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;font-size:16px}
+#gear{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;width:48px;height:48px;border-radius:50%;padding:0;font-size:22px}
+.panel{position:fixed;z-index:7;background:var(--card);color:var(--tx);border:3px solid var(--p);border-radius:var(--r);padding:16px;width:min(340px,calc(100% - 24px));max-height:78vh;overflow:auto;display:none;bottom:80px}
+.panel.open{display:block}
+#cart{right:12px}#set{left:12px}
+.panel h3{font-family:var(--fh);color:var(--pd);margin-bottom:10px}
+.panel label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--mut)}
+.panel input,.panel select,.panel textarea{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var(--p);background:var(--bg);color:var(--tx);font:500 14px var(--ff)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw span{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 2px var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--p);font-size:14px}
+.row button{border:0;background:var(--p);border-radius:8px;width:24px;cursor:pointer}
+.small{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span class="logo" data-t="name">Hơi Hơi</span><div><a href="#menu">Menu</a><a href="#about">Về quán</a><a href="#lienhe">Liên hệ</a></div></div></nav>
+
+<header class="hero wrap">
+<div class="big" id="mascot">🧋</div>
+<h1 id="hName">Hơi Hơi Tea & Coffee</h1>
+<p id="hTag">Một chút hơi ấm, một chút ngọt ngào. Ghé Hơi Hơi nạp năng lượng nhé!</p>
+<button class="btn" onclick="location.hash='menu'">Xem menu nè 🍯</button>
+</header>
+
+<section id="menu" class="wrap">
+<h2>Menu của Hơi</h2>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="about" class="wrap"><div class="about"><h2>Về Hơi Hơi</h2><p id="hAbout">Hơi Hơi là góc nhỏ xinh dành cho những ai thích trà thơm, cà phê đậm và không gian ấm áp. Mỗi ly đều được pha bằng nguyên liệu tươi, thêm một chút yêu thương.</p></div></section>
+
+<section id="lienhe" class="wrap"><h2>Ghé chơi nhé</h2>
+<div class="info"><div>📍<br><b id="hAddr">123 Đường Hoa Cúc, Cần Thơ</b></div><div>⏰<br><b id="hHours">7:00 - 22:00 mỗi ngày</b></div><div>📞<br><b id="hPhone">0900 000 000</b></div></div></section>
+
+<footer>© <span data-t="name">Hơi Hơi</span> · Làm với 💛</footer>
+
+<button class="btn" id="cartBtn" onclick="tog('cart')">🛒 Giỏ <span id="cnt">0</span></button>
+<button class="btn" id="gear" onclick="tog('set')" aria-label="Tuỳ chỉnh">⚙️</button>
+
+<div class="panel" id="cart"><h3>Giỏ hàng</h3><div id="cartList"></div><p><b>Tổng: <span id="tot">0đ</span></b></p><button class="btn" onclick="order()">Đặt món 💛</button><p class="small" id="msg"></p></div>
+
+<div class="panel" id="set">
+<h3>Tuỳ chỉnh trang</h3>
+<label>Màu chủ đạo</label>
+<div class="sw" id="sw"></div>
+<label>Tên quán</label><input id="iName">
+<label>Slogan</label><textarea id="iTag" rows="2"></textarea>
+<label>Giới thiệu</label><textarea id="iAbout" rows="3"></textarea>
+<label>Địa chỉ</label><input id="iAddr">
+<label>Giờ mở cửa</label><input id="iHours">
+<label>Số điện thoại</label><input id="iPhone">
+<label>Linh vật (emoji)</label><input id="iMascot" maxlength="4">
+<label>Font tiêu đề</label>
+<select id="iFont"><option value="'Pacifico',cursive">Pacifico (bay bướm)</option><option value="'Baloo 2',cursive">Baloo (tròn tròn)</option><option value="'Quicksand',sans-serif">Quicksand (gọn gàng)</option></select>
+<label>Độ bo góc</label><input type="range" id="iR" min="6" max="34">
+<label>Chế độ</label>
+<select id="iMode"><option value="auto">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option></select>
+<label><input type="checkbox" id="iEdit" style="width:auto"> Chế độ sửa menu</label>
+<div id="addBox" style="display:none">
+<input id="aName" placeholder="Tên món"><input id="aPrice" type="number" placeholder="Giá (đ)" style="margin-top:6px"><input id="aEm" placeholder="Emoji" style="margin-top:6px"><input id="aCat" placeholder="Nhóm (vd: Trà)" style="margin-top:6px">
+<button class="btn" style="margin-top:8px" onclick="addItem()">Thêm món</button></div>
+<p><button class="btn" onclick="resetAll()" style="background:var(--bg)">Đặt lại mặc định</button></p>
+<p class="small">Thay đổi được lưu trên trình duyệt của bạn.</p>
+</div>
+
+<script>
+var DEF={color:'#FFD966',name:'Hơi Hơi Tea & Coffee',tag:'Một chút hơi ấm, một chút ngọt ngào. Ghé Hơi Hơi nạp năng lượng nhé!',about:document.getElementById('hAbout').textContent,addr:'123 Đường Hoa Cúc, Cần Thơ',hours:'7:00 - 22:00 mỗi ngày',phone:'0900 000 000',mascot:'🧋',font:"'Pacifico',cursive",r:22,mode:'auto',
+menu:[
+{n:'Trà đào cam sả',p:35000,e:'🍑',c:'Trà'},{n:'Trà sữa Hơi Hơi',p:32000,e:'🧋',c:'Trà'},{n:'Trà vải hoa hồng',p:36000,e:'🌸',c:'Trà'},{n:'Trà tắc mật ong',p:28000,e:'🍯',c:'Trà'},
+{n:'Cà phê sữa',p:25000,e:'☕',c:'Cà phê'},{n:'Bạc xỉu',p:27000,e:'🥛',c:'Cà phê'},{n:'Cold brew cam',p:39000,e:'🍊',c:'Cà phê'},{n:'Cà phê muối',p:30000,e:'🧂',c:'Cà phê'},
+{n:'Sinh tố xoài',p:38000,e:'🥭',c:'Đá xay'},{n:'Matcha đá xay',p:42000,e:'🍵',c:'Đá xay'},{n:'Dâu tây đá xay',p:40000,e:'🍓',c:'Đá xay'},
+{n:'Bánh flan',p:15000,e:'🍮',c:'Bánh'},{n:'Bánh croissant',p:25000,e:'🥐',c:'Bánh'},{n:'Cookie bơ',p:18000,e:'🍪',c:'Bánh'}]};
+var S,cat='Tất cả',cart={};
+function load(){try{S=JSON.parse(localStorage.getItem('hh'))}catch(e){S=null}if(!S)S=JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem('hh',JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function money(n){return n.toLocaleString('vi-VN')+'đ'}
+function tog(i){var o=$(i).classList.contains('open');document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('open')});if(!o)$(i).classList.add('open')}
+function shade(h,a){var n=parseInt(h.slice(1),16),r=Math.max(0,(n>>16)-a),g=Math.max(0,((n>>8)&255)-a),b=Math.max(0,(n&255)-a);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function mix(h){var n=parseInt(h.slice(1),16),r=(n>>16),g=(n>>8)&255,b=n&255;return'#'+((1<<24)+(Math.round(r+(255-r)*.82)<<16)+(Math.round(g+(255-g)*.82)<<8)+Math.round(b+(255-b)*.82)).toString(16).slice(1)}
+function apply(){var s=document.documentElement.style;s.setProperty('--p',S.color);s.setProperty('--pd',shade(S.color,45));s.setProperty('--r',S.r+'px');s.setProperty('--fh',S.font);
+if(S.mode==='auto'){document.documentElement.removeAttribute('data-theme');s.removeProperty('--bg')}else document.documentElement.setAttribute('data-theme',S.mode);
+if(S.mode!=='dark'&&!(S.mode==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))s.setProperty('--bg',mix(S.color));else s.removeProperty('--bg');
+$('hName').textContent=S.name;document.title=S.name;document.querySelectorAll('[data-t=name]').forEach(function(e){e.textContent=S.name.split(' ').slice(0,2).join(' ')});
+$('hTag').textContent=S.tag;$('hAbout').textContent=S.about;$('hAddr').textContent=S.addr;$('hHours').textContent=S.hours;$('hPhone').textContent=S.phone;$('mascot').textContent=S.mascot}
+function render(){var cats=['Tất cả'];S.menu.forEach(function(m){if(cats.indexOf(m.c)<0)cats.push(m.c)});
+$('tabs').innerHTML='';cats.forEach(function(c){var b=document.createElement('button');b.className='tab'+(c===cat?' on':'');b.textContent=c;b.onclick=function(){cat=c;render()};$('tabs').appendChild(b)});
+$('grid').innerHTML='';S.menu.forEach(function(m,i){if(cat!=='Tất cả'&&m.c!==cat)return;var d=document.createElement('div');d.className='card';
+d.innerHTML='<button class="x" title="Xoá">✕</button><div class="em"></div><h3></h3><div class="pr"></div><button class="btn">+ Thêm</button>';
+d.querySelector('.em').textContent=m.e;d.querySelector('h3').textContent=m.n;d.querySelector('.pr').textContent=money(m.p);
+d.querySelector('.btn').onclick=function(){cart[i]=(cart[i]||0)+1;rc()};d.querySelector('.x').onclick=function(){S.menu.splice(i,1);cart={};save();render();rc()};
+$('grid').appendChild(d)})}
+function rc(){var t=0,c=0,h='';for(var i in cart){var m=S.menu[i];if(!m)continue;t+=m.p*cart[i];c+=cart[i];h+='<div class="row"><span>'+m.e+' '+esc(m.n)+'</span><span><button onclick="chg('+i+',-1)">−</button> '+cart[i]+' <button onclick="chg('+i+',1)">+</button></span></div>'}
+$('cartList').innerHTML=h||'<p class="small">Giỏ đang trống, chọn món nhé!</p>';$('tot').textContent=money(t);$('cnt').textContent=c}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];rc()}
+function order(){if(!Object.keys(cart).length){$('msg').textContent='Chưa có món nào hết á 🥺';return}cart={};rc();$('msg').textContent='Cảm ơn bạn! Hơi Hơi đã nhận đơn 💛 (bản demo, chưa gửi đi đâu cả)'}
+function addItem(){var n=$('aName').value.trim(),p=+$('aPrice').value;if(!n||!p)return;S.menu.push({n:n,p:p,e:$('aEm').value||'🍹',c:$('aCat').value.trim()||'Khác'});['aName','aPrice','aEm','aCat'].forEach(function(i){$(i).value=''});save();render()}
+function resetAll(){try{localStorage.removeItem('hh')}catch(e){}load();cart={};init()}
+function init(){apply();render();rc();
+var map={iName:'name',iTag:'tag',iAbout:'about',iAddr:'addr',iHours:'hours',iPhone:'phone',iMascot:'mascot',iFont:'font',iMode:'mode'};
+for(var k in map)(function(k,f){var e=$(k);e.value=S[f];e.oninput=function(){S[f]=e.value;apply();save()}})(k,map[k]);
+$('iR').value=S.r;$('iR').oninput=function(){S.r=+this.value;apply();save()};
+$('iEdit').checked=false;document.body.classList.remove('edit');$('addBox').style.display='none';
+$('iEdit').onchange=function(){document.body.classList.toggle('edit',this.checked);$('addBox').style.display=this.checked?'block':'none'};
+$('sw').innerHTML='';['#FFD966','#FFB5C2','#BFE3C0','#B5D8F7','#E3C9F5','#FFC38B'].forEach(function(c){var s=document.createElement('span');s.style.background=c;s.onclick=function(){S.color=c;apply();save()};$('sw').appendChild(s)})}
+load();init();
+</script>
+</body>
+</html>
