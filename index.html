@@ -27,6 +27,7 @@ section{padding:34px 0}h2{font-family:var(--fh);font-size:30px;color:var(--pd);t
 .card,.info div,.about{background:var(--card);border-radius:var(--r);border:2px solid var(--p);text-align:center}
 .card{padding:18px}.card .em{font-size:46px}.card h3{font-size:17px;margin:6px 0 2px}.pr{color:var(--pd);font-weight:700;margin-bottom:10px}
 .about{padding:24px;border-style:dashed}
+.em img{width:72px;height:72px;object-fit:cover;border-radius:50%}.big img{width:130px;height:130px;object-fit:cover;border-radius:50%}.row img{width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:middle}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.info div{padding:16px}
 footer{text-align:center;color:var(--mut);padding:26px 0 90px;font-size:14px}
 #cartBtn{position:fixed;right:16px;bottom:16px;z-index:6}
@@ -46,6 +47,8 @@ footer{text-align:center;color:var(--mut);padding:26px 0 90px;font-size:14px}
 <script>
 var S,cat='Tất cả',cart={};
 function $(i){return document.getElementById(i)}
+function isImg(v){v=String(v||'');return /^(https?:\/\/|data:image\/)/.test(v)||/\.(png|jpe?g|gif|webp|svg)$/i.test(v)}
+function ih(v){return isImg(v)?'<img alt="" src="'+esc(v)+'">':esc(v)}
 function money(n){return Number(n).toLocaleString('vi-VN')+'đ'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function shade(h,a){var n=parseInt(h.slice(1),16),r=Math.max(0,(n>>16)-a),g=Math.max(0,((n>>8)&255)-a),b=Math.max(0,(n&255)-a);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
@@ -54,14 +57,14 @@ function go(d){S=d;var s=document.documentElement.style,dark=S.mode==='dark'||(S
 s.setProperty('--p',S.color);s.setProperty('--pd',shade(S.color,45));s.setProperty('--r',S.r+'px');s.setProperty('--fh',S.font);
 if(dark)document.documentElement.setAttribute('data-dark','');else s.setProperty('--bg',mix(S.color));
 document.title=S.name;$('logo').textContent=S.name.split(' ').slice(0,2).join(' ');$('hName').textContent=S.name;$('hTag').textContent=S.tag;$('hAbout').textContent=S.about;
-$('hAddr').textContent=S.addr;$('hHours').textContent=S.hours;$('hPhone').textContent=S.phone;$('mascot').textContent=S.mascot;render();rc()}
+$('hAddr').textContent=S.addr;$('hHours').textContent=S.hours;$('hPhone').textContent=S.phone;$('mascot').innerHTML=ih(S.mascot);render();rc()}
 function render(){var cats=['Tất cả'];S.menu.forEach(function(m){if(cats.indexOf(m.c)<0)cats.push(m.c)});$('tabs').innerHTML='';
 cats.forEach(function(c){var b=document.createElement('button');b.className='tab'+(c===cat?' on':'');b.textContent=c;b.onclick=function(){cat=c;render()};$('tabs').appendChild(b)});
 $('grid').innerHTML='';S.menu.forEach(function(m,i){if(cat!=='Tất cả'&&m.c!==cat)return;var d=document.createElement('div');d.className='card';
 d.innerHTML='<div class="em"></div><h3></h3><div class="pr"></div><button class="btn">+ Thêm</button>';
-d.querySelector('.em').textContent=m.e;d.querySelector('h3').textContent=m.n;d.querySelector('.pr').textContent=money(m.p);
+d.querySelector('.em').innerHTML=ih(m.e);d.querySelector('h3').textContent=m.n;d.querySelector('.pr').textContent=money(m.p);
 d.querySelector('.btn').onclick=function(){cart[i]=(cart[i]||0)+1;rc()};$('grid').appendChild(d)})}
-function rc(){var t=0,c=0,h='';for(var i in cart){var m=S.menu[i];if(!m)continue;t+=m.p*cart[i];c+=cart[i];h+='<div class="row"><span>'+esc(m.e)+' '+esc(m.n)+'</span><span><button onclick="chg('+i+',-1)">−</button> '+cart[i]+' <button onclick="chg('+i+',1)">+</button></span></div>'}
+function rc(){var t=0,c=0,h='';for(var i in cart){var m=S.menu[i];if(!m)continue;t+=m.p*cart[i];c+=cart[i];h+='<div class="row"><span>'+ih(m.e)+' '+esc(m.n)+'</span><span><button onclick="chg('+i+',-1)">−</button> '+cart[i]+' <button onclick="chg('+i+',1)">+</button></span></div>'}
 $('cartList').innerHTML=h||'<p class="small">Giỏ đang trống, chọn món nhé!</p>';$('tot').textContent=money(t);$('cnt').textContent=c}
 function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];rc()}
 function order(){if(!Object.keys(cart).length){$('msg').textContent='Chưa có món nào hết á 🥺';return}cart={};rc();$('msg').textContent='Cảm ơn bạn! Hơi Hơi đã nhận đơn 💛'}
