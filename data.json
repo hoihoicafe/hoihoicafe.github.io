@@ -1,0 +1,6 @@
+{"color":"#FFD966","name":"Hơi Hơi Tea & Coffee","tag":"Một chút hơi ấm, một chút ngọt ngào. Ghé Hơi Hơi nạp năng lượng nhé!","about":"Hơi Hơi là góc nhỏ xinh dành cho những ai thích trà thơm, cà phê đậm và không gian ấm áp. Mỗi ly đều được pha bằng nguyên liệu tươi, thêm một chút yêu thương.","addr":"123 Đường Hoa Cúc, Cần Thơ","hours":"7:00 - 22:00 mỗi ngày","phone":"0900 000 000","mascot":"🧋","font":"'Pacifico',cursive","r":22,"mode":"light","pw":"",
+"menu":[
+{"n":"Trà đào cam sả","p":35000,"e":"🍑","c":"Trà"},{"n":"Trà sữa Hơi Hơi","p":32000,"e":"🧋","c":"Trà"},{"n":"Trà vải hoa hồng","p":36000,"e":"🌸","c":"Trà"},{"n":"Trà tắc mật ong","p":28000,"e":"🍯","c":"Trà"},
+{"n":"Cà phê sữa","p":25000,"e":"☕","c":"Cà phê"},{"n":"Bạc xỉu","p":27000,"e":"🥛","c":"Cà phê"},{"n":"Cold brew cam","p":39000,"e":"🍊","c":"Cà phê"},{"n":"Cà phê muối","p":30000,"e":"🧂","c":"Cà phê"},
+{"n":"Sinh tố xoài","p":38000,"e":"🥭","c":"Đá xay"},{"n":"Matcha đá xay","p":42000,"e":"🍵","c":"Đá xay"},{"n":"Dâu tây đá xay","p":40000,"e":"🍓","c":"Đá xay"},
+{"n":"Bánh flan","p":15000,"e":"🍮","c":"Bánh"},{"n":"Bánh croissant","p":25000,"e":"🥐","c":"Bánh"},{"n":"Cookie bơ","p":18000,"e":"🍪","c":"Bánh"}]}
